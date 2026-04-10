@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alipta Parida — Portfolio</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#ffffff;--bg2:#f4f5f7;--bg3:#eef0f4;
+      --text:#1a1a2e;--text2:#4a4a6a;--text3:#7a7a9a;
+      --accent:#6c5ce7;--accent2:#a29bfe;
+      --card:#ffffff;--border:rgba(0,0,0,0.08);
+      --tag-bg:#ede9ff;--tag-text:#5a45c8;
+      --nav:#ffffffcc;
+    }
+    .dark{
+      --bg:#0f0f1a;--bg2:#1a1a2e;--bg3:#16213e;
+      --text:#e8e8f0;--text2:#a0a0c0;--text3:#666688;
+      --accent:#a29bfe;--accent2:#6c5ce7;
+      --card:#1e1e32;--border:rgba(255,255,255,0.08);
+      --tag-bg:#2d2a50;--tag-text:#c4b5fd;
+      --nav:#0f0f1acc;
+    }
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      background:var(--bg);color:var(--text);
+      transition:background 0.3s,color 0.3s;
+      line-height:1.6;
+    }
+    nav{
+      position:sticky;top:0;z-index:100;
+      background:var(--nav);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0.75rem 2rem;
+    }
+    .nav-logo{font-size:1.1rem;font-weight:600;color:var(--accent);}
+    .nav-links{display:flex;gap:1.5rem;align-items:center;}
+    .nav-links a{
+      font-size:0.85rem;color:var(--text2);text-decoration:none;
+      transition:color 0.2s;cursor:pointer;
+    }
+    .nav-links a:hover{color:var(--accent);}
+    .toggle-btn{
+      background:var(--bg3);border:1px solid var(--border);
+      border-radius:50px;padding:6px 14px;
+      font-size:0.8rem;color:var(--text2);cursor:pointer;
+      display:flex;align-items:center;gap:6px;
+      transition:all 0.2s;
+    }
+    .toggle-btn:hover{border-color:var(--accent);color:var(--accent);}
+    .hero{
+      min-height:90vh;display:flex;align-items:center;
+      padding:4rem 2rem;
+      background:linear-gradient(135deg,var(--bg) 0%,var(--bg3) 100%);
+      position:relative;overflow:hidden;
+    }
+    .hero::before{
+      content:'';position:absolute;width:500px;height:500px;
+      border-radius:50%;
+      background:radial-gradient(circle,var(--accent2) 15%,transparent 70%);
+      opacity:0.12;top:-100px;right:-100px;pointer-events:none;
+    }
+    .hero-inner{max-width:900px;margin:0 auto;display:flex;gap:3rem;align-items:center;flex-wrap:wrap;}
+    .avatar{
+      width:160px;height:160px;border-radius:50%;
+      border:4px solid var(--accent);
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      display:flex;align-items:center;justify-content:center;
+      font-size:3.5rem;font-weight:700;color:#fff;
+      flex-shrink:0;
+      box-shadow:0 0 0 8px var(--tag-bg);
+    }
+    .hero-text{flex:1;min-width:260px;}
+    .hero-text .greeting{font-size:0.9rem;color:var(--accent);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem;}
+    .hero-text h1{font-size:2.8rem;font-weight:700;line-height:1.15;margin-bottom:0.75rem;}
+    .hero-text .role{font-size:1.1rem;color:var(--text2);margin-bottom:1.25rem;}
+    .hero-text .tagline{font-size:0.95rem;color:var(--text3);max-width:480px;margin-bottom:1.75rem;line-height:1.7;}
+    .contact-row{display:flex;flex-wrap:wrap;gap:0.75rem;}
+    .contact-chip{
+      display:flex;align-items:center;gap:6px;
+      background:var(--bg2);border:1px solid var(--border);
+      border-radius:50px;padding:6px 14px;
+      font-size:0.8rem;color:var(--text2);text-decoration:none;
+      transition:all 0.2s;
+    }
+    .contact-chip:hover{border-color:var(--accent);color:var(--accent);}
+    .section{padding:4rem 2rem;max-width:900px;margin:0 auto;}
+    .section-label{
+      font-size:0.75rem;font-weight:600;letter-spacing:0.12em;
+      text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;
+    }
+    .section-title{font-size:1.8rem;font-weight:700;margin-bottom:2rem;color:var(--text);}
+    .card{
+      background:var(--card);border:1px solid var(--border);
+      border-radius:16px;padding:1.5rem;
+      transition:border-color 0.2s,transform 0.2s;
+    }
+    .card:hover{border-color:var(--accent2);transform:translateY(-2px);}
+    .edu-grid{display:flex;flex-direction:column;gap:1rem;}
+    .edu-card{display:flex;gap:1.25rem;align-items:flex-start;}
+    .edu-icon{
+      width:44px;height:44px;border-radius:12px;
+      background:var(--tag-bg);display:flex;align-items:center;
+      justify-content:center;font-size:1.25rem;flex-shrink:0;
+    }
+    .edu-info h3{font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:2px;}
+    .edu-info p{font-size:0.82rem;color:var(--text2);}
+    .edu-info .score{
+      display:inline-block;margin-top:4px;
+      background:var(--tag-bg);color:var(--tag-text);
+      font-size:0.75rem;font-weight:600;padding:2px 10px;border-radius:50px;
+    }
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:0.75rem;}
+    .skill-tag{
+      background:var(--tag-bg);color:var(--tag-text);
+      border-radius:10px;padding:0.6rem 1rem;
+      font-size:0.82rem;font-weight:500;text-align:center;
+      border:1px solid transparent;transition:all 0.2s;
+    }
+    .skill-tag:hover{border-color:var(--accent);transform:scale(1.04);}
+    .strengths-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;}
+    .strength-card{
+      background:var(--bg2);border:1px solid var(--border);
+      border-radius:14px;padding:1.25rem;
+      display:flex;align-items:center;gap:0.75rem;
+      transition:border-color 0.2s;
+    }
+    .strength-card:hover{border-color:var(--accent2);}
+    .strength-icon{font-size:1.4rem;}
+    .strength-card span{font-size:0.88rem;color:var(--text2);font-weight:500;}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .info-item{padding:0.75rem 0;border-bottom:1px solid var(--border);}
+    .info-label{font-size:0.75rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;}
+    .info-val{font-size:0.9rem;color:var(--text);}
+    .footer{
+      text-align:center;padding:2.5rem;
+      border-top:1px solid var(--border);
+      font-size:0.82rem;color:var(--text3);
+      background:var(--bg2);
+    }
+    .section-divider{height:1px;background:var(--border);max-width:900px;margin:0 auto;}
+    @media(max-width:600px){
+      .hero-text h1{font-size:2rem;}
+      .info-grid{grid-template-columns:1fr;}
+      nav{padding:0.75rem 1rem;}
+      .section{padding:3rem 1rem;}
+    }
+  </style>
+</head>
+<body id="root" class="dark">
+
+<nav>
+  <span class="nav-logo">AP</span>
+  <div class="nav-links">
+    <a onclick="scrollToSection('about')">About</a>
+    <a onclick="scrollToSection('education')">Education</a>
+    <a onclick="scrollToSection('skills')">Skills</a>
+    <a onclick="scrollToSection('strengths')">Strengths</a>
+    <button class="toggle-btn" onclick="toggleTheme()" id="themeBtn">☀ Light</button>
+  </div>
+</nav>
+
+<section class="hero" id="about">
+  <div class="hero-inner">
+    <div class="avatar">AP</div>
+    <div class="hero-text">
+      <div class="greeting">Hello, I'm</div>
+      <h1>Alipta Parida</h1>
+      <div class="role">Assistant Relationship Manager · Business Development Executive</div>
+      <p class="tagline">A purpose-driven professional blending academic knowledge, curiosity, and commitment to innovation. Currently working at an Edtech organization with a passion for meaningful growth.</p>
+      <div class="contact-row">
+        <a class="contact-chip" href="mailto:limaparida2001@gmail.com">✉ limaparida2001@gmail.com</a>
+        <a class="contact-chip" href="tel:6372894159">☎ 6372894159</a>
+        <span class="contact-chip">📍 Barunadi, Korei, Odisha</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section" id="education">
+  <div class="section-label">Background</div>
+  <div class="section-title">Academic Profile</div>
+  <div class="edu-grid">
+    <div class="card edu-card">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-info">
+        <h3>Bachelor in Biotechnology (+3 Science)</h3>
+        <p>MITS School of Biotechnology, Infocity, Bhubaneswar</p>
+        <span class="score">65.30%</span>
+      </div>
+    </div>
+    <div class="card edu-card">
+      <div class="edu-icon">📚</div>
+      <div class="edu-info">
+        <h3>12th Standard</h3>
+        <p>Sri Chaitanya Techno School, Visakhapatnam, Andhra Pradesh</p>
+        <span class="score">58%</span>
+      </div>
+    </div>
+    <div class="card edu-card">
+      <div class="edu-icon">🏫</div>
+      <div class="edu-info">
+        <h3>10th Standard</h3>
+        <p>ST. Xavier High School, Laxmi Nagar, Jajpur Road, Jajpur, Odisha</p>
+        <span class="score">79%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section" id="skills">
+  <div class="section-label">What I know</div>
+  <div class="section-title">Technical Skills</div>
+  <div class="skills-grid">
+    <div class="skill-tag">MS Word</div>
+    <div class="skill-tag">MS Excel</div>
+    <div class="skill-tag">MS PowerPoint</div>
+    <div class="skill-tag">MS Office Suite</div>
+    <div class="skill-tag">Computer Skills</div>
+    <div class="skill-tag">Business Development</div>
+    <div class="skill-tag">Relationship Management</div>
+    <div class="skill-tag">Edtech Sector</div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section" id="strengths">
+  <div class="section-label">Core Qualities</div>
+  <div class="section-title">Strengths</div>
+  <div class="strengths-grid">
+    <div class="strength-card"><span class="strength-icon">🎯</span><span>Adaptable and focused</span></div>
+    <div class="strength-card"><span class="strength-icon">💪</span><span>Self-motivated and disciplined</span></div>
+    <div class="strength-card"><span class="strength-icon">⏰</span><span>Time management</span></div>
+    <div class="strength-card"><span class="strength-icon">✅</span><span>High sense of responsibility</span></div>
+    <div class="strength-card"><span class="strength-icon">😊</span><span>Positive attitude</span></div>
+  </div>
+
+  <div style="margin-top:2.5rem">
+    <div class="section-label">Personal</div>
+    <div class="section-title" style="font-size:1.4rem;margin-bottom:1.25rem;">About Me</div>
+    <div class="card">
+      <div class="info-grid">
+        <div class="info-item"><div class="info-label">Father's Name</div><div class="info-val">Udaynath Parida</div></div>
+        <div class="info-item"><div class="info-label">Mother's Name</div><div class="info-val">Lipsa Parida</div></div>
+        <div class="info-item"><div class="info-label">Date of Birth</div><div class="info-val">29 March 2001</div></div>
+        <div class="info-item"><div class="info-label">Gender</div><div class="info-val">Female</div></div>
+        <div class="info-item"><div class="info-label">Marital Status</div><div class="info-val">Unmarried</div></div>
+        <div class="info-item"><div class="info-label">Nationality</div><div class="info-val">Indian</div></div>
+        <div class="info-item"><div class="info-label">Languages</div><div class="info-val">Odia, Hindi, English</div></div>
+        <div class="info-item"><div class="info-label">Hobbies</div><div class="info-val">Reading, Singing, Volunteering</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Alipta Parida · limaparida2001@gmail.com · 6372894159</p>
+  <p style="margin-top:4px">Barunadi, PO-Barunadi, VIA-Korei, PS-Korei, DIST: Jajapur, PIN-755025</p>
+</footer>
+
+<script>
+  let dark = true;
+  function toggleTheme() {
+    dark = !dark;
+    document.getElementById('root').classList.toggle('dark', dark);
+    document.getElementById('themeBtn').textContent = dark ? '☀ Light' : '🌙 Dark';
+  }
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
